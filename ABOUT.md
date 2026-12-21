@@ -1,30 +1,62 @@
-# Call Flow Editor Implementation
+---
+documentationVersion: 1
+visuallyjsVersion: 2
+ready: true
+---
 
-This document describes how the Call Flow Editor is implemented using `@visuallyjs/browser-ui-react` and `@visuallyjs/browser-ui`.
+# Callflow in Svelte
 
-## Components
+Visually design interactive voice response (IVR) workflows with drag-and-drop call routing, audio prompts, keypad input, conditional branching, configurable call variables, call transfers, voicemail and a property inspector for editing individual steps.
 
-The application uses the following core components from `@visuallyjs/browser-ui-react`:
+## Architecture
 
-- **`SurfaceProvider`**: Provides the context for the VisuallyJS surface.
-- **`SurfaceComponent`**: The main canvas area where the call flow is rendered.
-- **`ControlsComponent`**: Provides standard zoom and pan controls.
-- **`MiniviewComponent`**: Provides a navigation map of the call flow.
+A call step is a node and a selectable exit is a port. The inspector can therefore edit an individual condition independently of its parent step. The palette and inspector share the canvas model through `SurfaceProvider`.
 
-### Custom Components
-- **`CallFlowPalette`**: A custom implementation of a palette for call flow elements.
-- **`CallflowInspector`**: A custom inspector for editing properties of call flow nodes and edges.
+[ConditionsComponent](src/components/ConditionsComponent.svelte) receives the vertex and model as props. `useVisuallyJsUpdate` copies the conditions into `$state.raw` and an each block renders the exits.
 
-## Configuration Options
+## Project structure
 
-The `SurfaceComponent` is configured using several options objects:
+- [App](src/App.svelte) composes the views and binds their inputs.
+- [Inspector.svelte](src/Inspector.svelte) — The inspector chooses fields using the action type or selected condition port.
+- [Global styles](src/index.css) provide the entry point for the layout and theme.
 
-- **`renderOptions`**: Defines how elements are rendered on the surface, including node and edge styles.
-- **`viewOptions`**: Configures the view behavior, such as zoom levels and interaction settings.
-- **`modelOptions`**: Defines data model constraints and behaviors.
+## Initialisation
 
-The editor uses specific node types defined in `node-types.ts` to represent various telephony and call routing actions.
+[main.js](src/main.js) imports the stylesheet and mounts `App` on the `root` element in [index.html](index.html). [Vite](vite.config.js) compiles Svelte components with the Svelte plugin. App receives `/dataset.json` as its URL. Serve the [sample](public/dataset.json) at the site root.
 
-## CSS Integration
-- **VisuallyJS Core**: The core styles are included in `src/index.css` via `@import "@visuallyjs/browser-ui/css/visuallyjs.css";`.
-- **App Styles**: Custom styles for the call flow editor layout are imported from `callflow.css`.
+## Data model
+
+The [sample dataset](public/dataset.json) includes these fields on its first node.
+
+```json
+{
+  "id": "1",
+  "type": "handle-call",
+  "left": 0,
+  "top": 0
+}
+```
+
+The first node handles an incoming call. Branches on a conditions step carry a port id, order and editable value. Edges can refer to a particular exit, so a label change should leave the port id intact.
+
+## Rendering
+
+`InspectorComponent` exposes the selected object through `bind:current`. The inspector renders the matching controls and VisuallyJS commits changes to fields marked `vjs-att`.
+
+The surface combines `renderOptions` and `modelOptions` with a grid and minimap. Ports represent individual exits.
+
+## User interactions
+
+Choose **Add condition**. `addCondition` assigns the next order and calls `addNewPort` on the conditions vertex. A deferred call looks up the new port and selects it. The inspector now edits that condition. Removing the exit uses `removePort` on the same vertex.
+
+## Custom functionality
+
+The inspector handles variables separately from branch properties. The keypad exposes twelve choices.
+
+## Extending the application
+
+Edit the default New Condition value in [ConditionsComponent](src/components/ConditionsComponent.svelte). Add two conditions. Both should start with the new text, and editing one should leave the other unchanged.
+
+## Related documentation
+
+See [Building a rich content app](https://visuallyjs.com/docs/apps/building-an-app?lib=svelte) for component setup and [Adding interactivity](https://visuallyjs.com/docs/apps/adding-interactivity?lib=svelte) for event handling.

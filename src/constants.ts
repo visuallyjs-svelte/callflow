@@ -22,6 +22,10 @@ export const TYPE_STOP_RECORDING = "stop-recording"
 export const TYPE_CALL_FORWARD= "call-forward"
 export const TYPE_KEYPAD_ENTRY = "keypad-entry"
 
+export const EDGE_TYPE_FAILURE = "failure"
+export const EDGE_TYPE_ELSE = "else"
+export const EDGE_TYPE_SUCCESS = "success"
+
 export const ALL_KEYS = [
   "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "#"
 ]

@@ -1,106 +1,267 @@
 :root {
-  --vjs-callflow-variable: #f1f3f5;
-  --vjs-callflow-green: #2fb344;
-  --vjs-callflow-blue: #206bc4;
-  --vjs-callflow-error: #d63939;
-  --vjs-callflow-delete: #d63939;
+  /* Studio Slate core tokens */
+  --vjs-cf-canvas-bg: #f8fafc;
+  --vjs-cf-canvas-dot: #cbd5e1;
+  --vjs-cf-surface: #ffffff;
+  --vjs-cf-surface-subtle: #f1f5f9;
+  --vjs-cf-surface-hover: #f8fafc;
+  --vjs-cf-sidebar-bg: #ffffff;
 
-  --vjs-callflow-node-bg: #ffffff;
-  --vjs-callflow-node-fg: #1d273b;
-  --vjs-callflow-node-border: #e6e8eb;
-  --vjs-callflow-node-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05);
-  --vjs-callflow-rhs-bg: #f8fafc;
+  --vjs-cf-border: #e2e8f0;
+  --vjs-cf-border-strong: #cbd5e1;
+  --vjs-cf-text: #0f172a;
+  --vjs-cf-text-secondary: #475569;
+  --vjs-cf-text-muted: #94a3b8;
+
+  --vjs-cf-accent: #2563eb;
+  --vjs-cf-accent-hover: #1d4ed8;
+  --vjs-cf-accent-soft: rgba(37, 99, 235, 0.10);
+  --vjs-cf-accent-ring: rgba(37, 99, 235, 0.22);
+
+  --vjs-cf-success: #10b981;
+  --vjs-cf-success-text: #059669;
+  --vjs-cf-warning: #f59e0b;
+  --vjs-cf-warning-text: #d97706;
+  --vjs-cf-error: #ef4444;
+  --vjs-cf-error-text: #dc2626;
+  --vjs-cf-edge: #94a3b8;
+
+  --vjs-cf-code-bg: #f1f5f9;
+  --vjs-cf-code-fg: #1e40af;
+
+  --vjs-cf-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --vjs-cf-shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.09);
+  --vjs-cf-glass: rgba(255, 255, 255, 0.88);
+  --vjs-cf-radius: 12px;
+  --vjs-cf-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Category accents */
+  --vjs-cat-bg: #ecfdf5;
+  --vjs-cat-fg: #059669;
+  --vjs-cat-bar: #10b981;
 }
 
-body * {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+[data-category="call"] {
+  --vjs-cat-bg: #ecfdf5;
+  --vjs-cat-fg: #059669;
+  --vjs-cat-bar: #10b981;
 }
+
+[data-category="audio"] {
+  --vjs-cat-bg: #f5f3ff;
+  --vjs-cat-fg: #7c3aed;
+  --vjs-cat-bar: #8b5cf6;
+}
+
+[data-category="api"] {
+  --vjs-cat-bg: #eff6ff;
+  --vjs-cat-fg: #2563eb;
+  --vjs-cat-bar: #3b82f6;
+}
+
+[data-category="logic"] {
+  --vjs-cat-bg: #fffbeb;
+  --vjs-cat-fg: #d97706;
+  --vjs-cat-bar: #f59e0b;
+}
+
+[data-category="recording"] {
+  --vjs-cat-bg: #fff1f2;
+  --vjs-cat-fg: #e11d48;
+  --vjs-cat-bar: #f43f5e;
+}
+
+[data-category="end"] {
+  --vjs-cat-bg: #fef2f2;
+  --vjs-cat-fg: #dc2626;
+  --vjs-cat-bar: #ef4444;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body, body * {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ------------------- layout & canvas -------------------------- */
 
 .vjs-callflow {
   display: flex;
-  background-color: #f1f3f5;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background-color: var(--vjs-cf-canvas-bg);
+  color: var(--vjs-cf-text);
+  overflow: hidden;
 }
 
+.vjs-callflow-canvas,
 .vjs-surface {
-    height: 80vh;
+  flex: 1;
+  height: 100%;
+  min-height: 100dvh;
+  background-color: var(--vjs-cf-canvas-bg);
+  background-image: radial-gradient(circle, var(--vjs-cf-canvas-dot) 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
 }
 
 .vjs-callflow-rhs {
-  flex-basis: 450px;
+  flex: 0 0 340px;
+  width: 340px;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: var(--vjs-callflow-rhs-bg);
-  border-left: 1px solid #e6e8eb;
-  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.02);
-  overflow: auto;
+  background-color: var(--vjs-cf-sidebar-bg);
+  border-left: 1px solid var(--vjs-cf-border);
+  box-shadow: -4px 0 16px rgba(15, 23, 42, 0.03);
+  overflow-y: auto;
+  z-index: 20;
 }
 
+/* ------------------- floating controls & miniview -------------------------- */
+
 .vjs-controls {
-  left: 1.5rem;
-  top: 1.5rem;
+  left: 1rem;
+  top: 1rem;
   position: absolute;
   z-index: 50;
+  background: var(--vjs-cf-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: var(--vjs-cf-shadow);
 }
 
 .vjs-miniview {
-  left: 1.5rem;
-  bottom: 1.5rem;
+  left: 1rem;
+  bottom: 1rem;
   position: absolute;
   z-index: 50;
-  border: 1px solid var(--vjs-callflow-node-border);
-  border-radius: 4px;
+  background: var(--vjs-cf-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: var(--vjs-callflow-node-shadow);
+  box-shadow: var(--vjs-cf-shadow);
 }
 
+/* ------------------- node cards -------------------------- */
+
 .vjs-callflow-node {
-  min-width: 160px;
-  max-width: 220px;
-  min-height: 40px;
-  border: 1px solid var(--vjs-callflow-node-border);
-  border-radius: 8px;
-  background-color: var(--vjs-callflow-node-bg);
-  color: var(--vjs-callflow-node-fg);
+  min-width: 184px;
+  max-width: 240px;
+  min-height: 44px;
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: var(--vjs-cf-radius);
+  background-color: var(--vjs-cf-surface);
+  color: var(--vjs-cf-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  box-shadow: var(--vjs-callflow-node-shadow);
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--vjs-cf-shadow);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  position: relative;
+}
+
+.vjs-callflow-node-trigger {
+  border-top: 3px solid var(--vjs-cat-bar);
 }
 
 .vjs-callflow-node:hover {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+  border-color: var(--vjs-cf-border-strong);
+  box-shadow: var(--vjs-cf-shadow-hover);
 }
 
 .vjs-selected-element .vjs-callflow-node {
-  border-color: var(--vjs-callflow-blue);
-  box-shadow: 0 0 0 3px rgba(32, 107, 196, 0.15);
+  border-color: var(--vjs-cf-accent);
+  box-shadow: 0 0 0 3px var(--vjs-cf-accent-ring), var(--vjs-cf-shadow-hover);
 }
 
 .vjs-callflow-label {
   display: flex;
   align-items: center;
-  padding: 0.5rem 0.75rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
   white-space: nowrap;
-  border-bottom: 1px solid #f1f3f5;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12.5px;
+  color: var(--vjs-cf-text);
+}
+
+.vjs-callflow-node > .vjs-callflow-label:not(:last-child):not(:nth-last-child(2)) {
+  border-bottom: 1px solid var(--vjs-cf-surface-subtle);
+}
+
+.vjs-callflow-label-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.vjs-callflow-subtitle {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--vjs-cf-text-muted);
 }
 
 .vjs-callflow-node-icon {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--vjs-callflow-green);
-  margin-right: 0.5rem;
-  flex: 0 0 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background-color: var(--vjs-cat-bg);
+  color: var(--vjs-cat-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+}
+
+.vjs-callflow-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--vjs-cf-mono);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background-color: var(--vjs-cat-bg);
+  color: var(--vjs-cat-fg);
+  letter-spacing: 0.02em;
 }
 
 .vjs-callflow-node-text {
-  font-size: 13px;
-  padding: 0.5rem 0.75rem;
-  color: #495057;
-  line-height: 1.4;
+  font-size: 12px;
+  padding: 0.5rem 0.7rem 0.6rem;
+  color: var(--vjs-cf-text-secondary);
+  line-height: 1.45;
+  border-top: 1px solid var(--vjs-cf-surface-subtle);
+}
+
+.vjs-callflow-phone-number {
+  padding: 0.4rem 0.7rem;
+  font-family: var(--vjs-cf-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vjs-cf-text);
+  border-top: 1px solid var(--vjs-cf-surface-subtle);
+  border-bottom: 1px solid var(--vjs-cf-surface-subtle);
+  background-color: var(--vjs-cf-surface-hover);
+}
+
+/* ------------------- request node -------------------------- */
+
+.vjs-callflow-request-url-wrap {
+  padding: 0.45rem 0.65rem;
+  border-top: 1px solid var(--vjs-cf-surface-subtle);
+  border-bottom: 1px solid var(--vjs-cf-surface-subtle);
 }
 
 .vjs-callflow-request-url {
@@ -108,245 +269,259 @@ body * {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 10px;
-  color: var(--vjs-callflow-blue);
-  padding: 3px;
+  font-family: var(--vjs-cf-mono);
+  font-size: 11px;
+  color: var(--vjs-cf-code-fg);
+  background-color: var(--vjs-cf-code-bg);
+  padding: 4px 7px;
+  border-radius: 6px;
 }
 
-.vjs-callflow-request-port {
+/* ------------------- ports & connectors -------------------------- */
+
+.vjs-callflow-ports {
+  padding: 0.25rem 0;
+}
+
+.vjs-callflow-request-port,
+.vjs-callflow-condition {
   position: relative;
   font-size: 12px;
-  margin: 0.25rem 0;
-  padding: 0.25rem 0.75rem;
-  color: #495057;
-  transition: background-color 0.2s;
+  padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+  color: var(--vjs-cf-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease;
 }
 
-.vjs-callflow-request-port:hover {
-  background-color: #f8fafc;
+.vjs-callflow-condition {
+  cursor: pointer;
+}
+
+.vjs-callflow-request-port:hover,
+.vjs-callflow-condition:hover {
+  background-color: var(--vjs-cf-surface-hover);
 }
 
 .vjs-callflow-connect {
-  width: 12px;
-  height: 12px;
-  cursor: pointer;
+  width: 11px;
+  height: 11px;
+  cursor: crosshair;
   border-radius: 50%;
   position: absolute;
   right: 0;
   top: 50%;
   transform: translate(50%, -50%);
-  border: 2px solid #fff;
-  background-color: var(--vjs-callflow-green);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  z-index: 2;
-  transition: transform 0.2s;
+  border: 2px solid #ffffff;
+  background-color: var(--vjs-cat-bar);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+  z-index: 3;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .vjs-callflow-connect:hover {
-  transform: translate(50%, -50%) scale(1.2);
+  transform: translate(50%, -50%) scale(1.25);
+  box-shadow: 0 0 0 3px var(--vjs-cf-accent-ring);
+}
+
+/* Semantic port & handle colors (works both on row and directly on handle) */
+.vjs-callflow-success-path {
+  color: var(--vjs-cf-success-text);
+}
+
+.vjs-callflow-connect.vjs-callflow-success-path,
+.vjs-callflow-success-path .vjs-callflow-connect {
+  background-color: var(--vjs-cf-success);
+}
+
+.vjs-callflow-else-path {
+  color: var(--vjs-cf-warning-text);
+}
+
+.vjs-callflow-connect.vjs-callflow-else-path,
+.vjs-callflow-else-path .vjs-callflow-connect {
+  background-color: var(--vjs-cf-warning);
 }
 
 .vjs-callflow-fail-path {
-  color: var(--vjs-callflow-error);
+  color: var(--vjs-cf-error-text);
 }
 
+.vjs-callflow-connect.vjs-callflow-fail-path,
 .vjs-callflow-fail-path .vjs-callflow-connect {
-  background-color: var(--vjs-callflow-error);
+  background-color: var(--vjs-cf-error);
 }
 
-.vjs-callflow-variable {
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  cursor: pointer;
-  position: relative;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  margin: 2px 0.5rem;
-}
-
-.vjs-callflow-variable:hover {
-  background-color: #f1f3f5;
-}
-
-.vjs-callflow-variable-name {
-  background-color: var(--vjs-callflow-variable);
-  padding: 2px 6px;
-  margin: 0;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #495057;
-}
-
-.vjs-callflow-variable-value {
-  margin-left: 8px;
-  white-space: nowrap;
-  font-size: 12px;
-  color: #212529;
-}
-
-.vjs-callflow-variable .vjs-edge-delete {
-  position: absolute;
-  top: 50%;
-  right: 0.5rem;
-  transform: translate(0, -50%);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.vjs-callflow-variable:hover .vjs-edge-delete {
-  opacity: 1;
-}
-
-.vjs-callflow-set-variables-buttons {
-  display: flex;
-  align-items: center;
-  padding: 0.5rem 0.75rem;
-  border-top: 1px solid #f1f3f5;
-}
-
-.vjs-callflow-set-variables-buttons button {
-  margin-right: 0.5rem;
-  padding: 2px 8px;
-  font-size: 11px;
-  cursor: pointer;
-  border: 1px solid var(--vjs-callflow-node-border);
-  background: #fff;
-  border-radius: 4px;
-  color: #495057;
-}
-
-.vjs-callflow-set-variables-buttons button:hover {
-  background: #f8fafc;
-  border-color: #adb5bd;
-}
-
-.vjs-callflow-condition {
-  position: relative;
-  font-size: 12px;
-  margin: 0.15rem 0;
-  padding: 0.25rem 0.75rem;
-  white-space: nowrap;
-  color: #495057;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.vjs-callflow-condition:hover {
-  background-color: #f8fafc;
-}
+/* ------------------- conditions -------------------------- */
 
 .vjs-callflow-add-condition {
   margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 6px;
   cursor: pointer;
-  color: var(--vjs-callflow-blue);
+  background-color: var(--vjs-cf-accent-soft);
+  color: var(--vjs-cf-accent);
   font-size: 14px;
-  padding: 0 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
 }
 
-.vjs-callflow-condition > span {
+.vjs-callflow-add-condition:hover {
+  background-color: rgba(37, 99, 235, 0.18);
+}
+
+.vjs-callflow-condition-expr {
+  font-family: var(--vjs-cf-mono);
+  font-size: 11px;
+  color: var(--vjs-cf-text);
+  background-color: var(--vjs-cf-surface-subtle);
+  padding: 2px 6px;
+  border-radius: 5px;
   overflow: hidden;
-  width: calc(100% - 10px);
+  max-width: calc(100% - 14px);
   text-overflow: ellipsis;
+  white-space: nowrap;
   display: inline-block;
+}
+
+.vjs-callflow-condition-else {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vjs-cf-warning-text);
 }
 
 .vjs-callflow-condition .vjs-edge-delete {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  right: 0.7rem;
   transform: translate(0, -50%);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s ease;
 }
 
 .vjs-callflow-condition:hover .vjs-edge-delete {
   opacity: 1;
 }
 
+/* ------------------- set variables node -------------------------- */
+
+.vjs-callflow-variables-list {
+  padding: 0.4rem 0.55rem 0.55rem;
+  border-top: 1px solid var(--vjs-cf-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vjs-callflow-empty-hint {
+  font-size: 11px;
+  color: var(--vjs-cf-text-muted);
+  font-style: italic;
+  padding: 2px 4px;
+}
+
+.vjs-callflow-variable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background-color: var(--vjs-cf-surface-subtle);
+  font-family: var(--vjs-cf-mono);
+  font-size: 11px;
+}
+
+.vjs-callflow-variable-name {
+  font-weight: 600;
+  color: var(--vjs-cf-text);
+  flex-shrink: 0;
+}
+
+.vjs-callflow-variable-value {
+  color: var(--vjs-cf-code-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------- keypad node -------------------------- */
+
+.vjs-callflow-keypad {
+  border-top: 1px solid var(--vjs-cf-surface-subtle);
+  padding: 0.25rem 0;
+}
+
 .vjs-callflow-keypad-key {
-  padding: 4px 1rem 4px 0.75rem;
+  padding: 3px 0.85rem 3px 0.65rem;
   position: relative;
-  border-bottom: 1px solid #f1f3f5;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 12px;
+  transition: background-color 0.15s ease;
 }
 
-.vjs-callflow-keypad-key:last-child {
-  border-bottom: none;
+.vjs-callflow-keypad-key:hover {
+  background-color: var(--vjs-cf-surface-hover);
 }
 
-.vjs-callflow-palette {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 1rem;
-  justify-content: flex-start;
-  gap: 0.75rem;
-}
-
-.vjs-callflow-palette-item {
-  padding: 0.75rem;
-  border: 1px solid var(--vjs-callflow-node-border);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
+.vjs-callflow-keycap {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background-color: var(--vjs-cf-surface-subtle);
+  border: 1px solid var(--vjs-cf-border);
+  font-family: var(--vjs-cf-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vjs-cf-text);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  background: #fff;
-  cursor: grab;
-  text-align: center;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-/*
-hover transition, but only when the item is in the palette. when it is being dragged we dont want
-a transition applied.
- */
-.vjs-callflow-palette .vjs-callflow-palette-item {
-    transition: all 0.2s;
-    font-size: 13px;
-    padding: 0.25rem;
-}
-
-.vjs-callflow-palette-item:hover {
-  border-color: var(--vjs-callflow-blue);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
-}
-
-.vjs-callflow-palette-item .vjs-callflow-node-icon {
-  margin-right: 0;
-  margin-bottom: 0.5rem;
-  width: 10px;
-  height: 10px;
-    flex: inherit;
-}
-
-.vjs-callflow-palette-item .vjs-callflow-label {
-  padding: 0;
-  border-bottom: none;
-  font-size: 11px;
-  color: #495057;
-  white-space: normal;
-  line-height: 1.2;
 }
 
 /* ------------------- edge styles -------------------------- */
 
-.vjs-connector-path {
-  stroke: #adb5bd;
-  stroke-width: 2px;
-  transition: stroke 0.2s;
+.vjs-connector {
+  --vjs-cf-edge-color: var(--vjs-cf-edge);
 }
 
-.vjs-connector:hover .vjs-connector-path {
-  stroke: var(--vjs-callflow-blue);
+.vjs-callflow-edge-failure {
+  --vjs-cf-edge-color: var(--vjs-cf-error);
+}
+
+.vjs-callflow-edge-else {
+  --vjs-cf-edge-color: var(--vjs-cf-warning);
+}
+
+.vjs-callflow-edge-success {
+  --vjs-cf-edge-color: var(--vjs-cf-success);
+}
+
+.vjs-connector:hover {
+  --vjs-cf-edge-color: var(--vjs-cf-accent);
+}
+
+.vjs-connector-path {
+  stroke: var(--vjs-cf-edge-color);
+  stroke-width: 2px;
+  transition: stroke 0.15s ease;
+}
+
+.vjs-callflow-arrow {
+  fill: var(--vjs-cf-edge-color);
+  stroke: var(--vjs-cf-edge-color);
+  transition: fill 0.15s ease, stroke 0.15s ease;
 }
 
 .vjs-connector-outline {
@@ -354,26 +529,25 @@ a transition applied.
   stroke-width: 20px !important;
 }
 
-/**
-delete button, visible only when element is selected.
- */
+/* ------------------- node delete button -------------------------- */
+
 .vjs-callflow-delete {
   position: absolute;
-  top: -10px;
-  right: -10px;
+  top: -9px;
+  right: -9px;
   width: 20px;
   height: 20px;
   padding: 0;
   font-size: 10px;
   border-radius: 50%;
   cursor: pointer;
-  color: white;
+  color: #ffffff;
   justify-content: center;
   align-items: center;
-  background-color: var(--vjs-callflow-delete);
+  background-color: var(--vjs-cf-error);
   display: none;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.35);
   z-index: 10;
 }
 
@@ -385,57 +559,339 @@ delete button, visible only when element is selected.
   display: flex;
 }
 
-/* ----------------- inspector -------------------------- */
+/* ------------------- sidebar & palette -------------------------- */
+
+.vjs-callflow-palette-panel {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--vjs-cf-border);
+}
+
+.vjs-callflow-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.vjs-callflow-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vjs-cf-text-muted);
+}
+
+.vjs-callflow-panel-hint {
+  font-size: 11px;
+  color: var(--vjs-cf-text-muted);
+}
+
+.vjs-callflow-palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.vjs-callflow-palette-item {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--vjs-cf-surface);
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+/*
+ * Hover transition only while inside the palette, so dragging stays responsive.
+ */
+.vjs-callflow-palette .vjs-callflow-palette-item {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.vjs-callflow-palette .vjs-callflow-palette-item:hover {
+  border-color: var(--vjs-cf-accent);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
+  transform: translateY(-1px);
+}
+
+.vjs-callflow-palette-item .vjs-callflow-node-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex: 0 0 22px;
+}
+
+.vjs-callflow-palette-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vjs-cf-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------- inspector -------------------------- */
+
+.vjs-callflow-inspector-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+.vjs-callflow-rhs .vjs-inspector,
+.vjs-callflow-inspector {
+  position: static;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 1rem 1.25rem;
+  overflow: visible;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vjs-callflow-rhs .vjs-inspector.vjs-inspector-inactive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 180px;
+  color: var(--vjs-cf-text-muted);
+  font-size: 12.5px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.vjs-callflow-rhs .vjs-inspector.vjs-inspector-inactive::after {
+  content: "Select a node or condition to edit its properties";
+}
+
+.vjs-callflow-rhs .vjs-inspector.vjs-inspector-active,
 .vjs-inspector-active {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
-  gap: 1rem;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  flex: 1;
 }
 
-.vjs-inspector-active h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 16px;
-  color: var(--vjs-callflow-node-fg);
+.vjs-inspector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
 }
 
+.vjs-inspector-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--vjs-cf-border);
+}
+
+.vjs-inspector-header .vjs-callflow-node-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex: 0 0 30px;
+}
+
+.vjs-inspector-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.vjs-inspector-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vjs-cf-text);
+}
+
+.vjs-inspector-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vjs-callflow-rhs .vjs-inspector label,
 .vjs-inspector-active label {
   font-size: 12px;
   font-weight: 600;
-  color: #6c757d;
-  margin-bottom: 0.25rem;
+  color: var(--vjs-cf-text-secondary);
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0;
 }
 
 .vjs-inspector-active input,
 .vjs-inspector-active select,
 .vjs-inspector-active textarea {
   width: 100%;
-  padding: 0.5rem 0.75rem;
-  font-size: 13px;
-  border: 1px solid var(--vjs-callflow-node-border);
-  border-radius: 6px;
-  background-color: #fff;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  box-sizing: border-box;
+  padding: 0.5rem 0.65rem;
+  font-size: 12.5px;
+  color: var(--vjs-cf-text);
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: 8px;
+  background-color: var(--vjs-cf-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.45;
+}
+
+.vjs-inspector-mono {
+  font-family: var(--vjs-cf-mono) !important;
+  font-size: 12px !important;
 }
 
 .vjs-inspector-active input:focus,
 .vjs-inspector-active select:focus,
 .vjs-inspector-active textarea:focus {
   outline: none;
-  border-color: var(--vjs-callflow-blue);
-  box-shadow: 0 0 0 3px rgba(32, 107, 196, 0.1);
+  border-color: var(--vjs-cf-accent);
+  box-shadow: 0 0 0 3px var(--vjs-cf-accent-ring);
 }
 
-.vjs-inspector-inactive {
+.vjs-inspector-help {
+  font-size: 11px;
+  color: var(--vjs-cf-text-muted);
+  line-height: 1.4;
+}
+
+.vjs-inspector-help code {
+  font-family: var(--vjs-cf-mono);
+  background: var(--vjs-cf-surface-subtle);
+  color: var(--vjs-cf-code-fg);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.vjs-inspector-readonly {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vjs-cf-text-secondary);
+}
+
+/* ------------------- set variables inspector editor -------------------------- */
+
+.vjs-callflow-vars-editor {
   display: flex;
   flex-direction: column;
+  gap: 0.45rem;
+}
+
+.vjs-callflow-vars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 26px;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.vjs-callflow-vars-header {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vjs-cf-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vjs-callflow-vars-divider {
+  height: 1px;
+  background-color: var(--vjs-cf-border);
+  margin: 0.25rem 0;
+}
+
+.vjs-callflow-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--vjs-cf-border);
+  background: var(--vjs-cf-surface);
+  color: var(--vjs-cf-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
-  color: #adb5bd;
-  font-style: italic;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vjs-callflow-icon-btn-danger:hover {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: var(--vjs-cf-error-text);
+}
+
+.vjs-callflow-icon-btn-add {
+  background-color: var(--vjs-cf-accent-soft);
+  border-color: transparent;
+  color: var(--vjs-cf-accent);
+  font-weight: 700;
   font-size: 14px;
-  padding: 2rem;
-  text-align: center;
+}
+
+.vjs-callflow-icon-btn-add:hover {
+  background-color: rgba(37, 99, 235, 0.18);
+}
+
+.vjs-callflow-set-variables-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--vjs-cf-border);
+}
+
+.vjs-callflow-btn-primary {
+  flex: 1;
+  padding: 0.45rem 0.85rem;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--vjs-cf-accent);
+  color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.vjs-callflow-btn-primary:hover {
+  background-color: var(--vjs-cf-accent-hover);
+}
+
+.vjs-callflow-btn-secondary {
+  padding: 0.45rem 0.85rem;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--vjs-cf-border);
+  border-radius: 8px;
+  background-color: var(--vjs-cf-surface);
+  color: var(--vjs-cf-text-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.vjs-callflow-btn-secondary:hover {
+  background-color: var(--vjs-cf-surface-subtle);
+  border-color: var(--vjs-cf-border-strong);
 }

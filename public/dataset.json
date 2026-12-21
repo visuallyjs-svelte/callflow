@@ -158,7 +158,8 @@
     },
     {
       "source": "4.failure",
-      "target": "5"
+      "target": "5",
+      "data": { "type": "failure" }
     },
     {
       "source": "5",
@@ -178,11 +179,13 @@
     },
     {
       "source": "4.condition",
-      "target": "8"
+      "target": "8",
+      "data": { "type": "success" }
     },
     {
       "source": "4.else",
-      "target": "8"
+      "target": "8",
+      "data": { "type": "else" }
     },
     {
       "source": "8",
@@ -190,7 +193,8 @@
     },
     {
       "source": "9.else",
-      "target": "10"
+      "target": "10",
+      "data": { "type": "else" }
     },
     {
       "source": "9.1",
@@ -226,7 +230,8 @@
     },
     {
       "source": "15.success",
-      "target": "16"
+      "target": "16",
+      "data": { "type": "success" }
     },
     {
       "source": "16",
@@ -234,19 +239,23 @@
     },
     {
       "source": "15.no-answer",
-      "target": "17"
+      "target": "17",
+      "data": { "type": "failure" }
     },
     {
       "source": "15.busy",
-      "target": "17"
+      "target": "17",
+      "data": { "type": "failure" }
     },
     {
       "source": "15.decline",
-      "target": "17"
+      "target": "17",
+      "data": { "type": "failure" }
     },
     {
       "source": "15.error",
-      "target": "17"
+      "target": "17",
+      "data": { "type": "failure" }
     },
     {
       "source": "17",

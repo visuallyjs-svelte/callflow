@@ -1,9 +1,9 @@
-# Callflow Builder - VisuallyJs React
+# Callflow in Svelte
 
-A Callflow Builder is a visual tool that allows users to design and manage the flow of automated calls or interactive voice response (IVR) systems. Similar to a chatbot builder, it uses a graphical interface to define the sequence of actions, decisions, and interactions within a phone call. This can include routing calls, playing audio prompts, collecting user input, and integrating with other systems.
+Route incoming calls through keypad choices and conditional actions.
 
-https://visuallyjs.com/demonstrations/callflow
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Click Add condition and edit the new branch expression. Connect its port to the next step.
 
-![Callflow screenshot](https://static.visuallyjs.com/img/app-card/callflow-2400.png)
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.
