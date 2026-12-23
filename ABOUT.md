@@ -8,6 +8,8 @@ ready: true
 
 Visually design interactive voice response (IVR) workflows with drag-and-drop call routing, audio prompts, keypad input, conditional branching, configurable call variables, call transfers, voicemail and a property inspector for editing individual steps.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 A call step is a node and a selectable exit is a port. The inspector can therefore edit an individual condition independently of its parent step. The palette and inspector share the canvas model through `SurfaceProvider`.
